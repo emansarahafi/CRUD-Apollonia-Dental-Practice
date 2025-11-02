@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo:6.0
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/apollonia
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo
+
+  seed:
+    build: ./backend
+    command: ["npm","run","seed"]
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/apollonia
+    depends_on:
+      - mongo
+    restart: "no"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

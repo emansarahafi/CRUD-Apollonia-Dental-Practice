@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Apollonia Employee Management</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Apollonia Dental</h1>
+        <p class="tag">Employee & Department Management</p>
+      </header>
+
+      <!DOCTYPE html>
+      <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width,initial-scale=1" />
+          <title>Apollonia Employee Management</title>
+          <link rel="stylesheet" href="/styles.css" />
+        </head>
+
+        <body>
+          <main class="container" role="main">
+            <header class="hero">
+              <h1>Apollonia Dental</h1>
+              <p class="tag">Employee & Department Management</p>
+            </header>
+
+            <div class="grid">
+              <section
+                id="departments"
+                class="card"
+                aria-labelledby="deptHeading"
+              >
+                <h2 id="deptHeading">Departments</h2>
+                <ul id="deptList" class="list"></ul>
+                <form
+                  id="deptForm"
+                  class="row"
+                  aria-label="Add or edit department"
+                >
+                  <input
+                    id="deptName"
+                    placeholder="New department name"
+                    required
+                    aria-label="department name"
+                  />
+                  <button type="submit" id="deptSubmit">Add</button>
+                  <button type="button" id="deptCancel" style="display: none">
+                    Cancel
+                  </button>
+                </form>
+              </section>
+
+              <section id="employees" class="card" aria-labelledby="empHeading">
+                <h2 id="empHeading">Employees</h2>
+                <table id="empTable">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Departments</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+
+                <form
+                  id="empForm"
+                  class="row"
+                  aria-label="Add or edit employee"
+                >
+                  <input
+                    id="firstName"
+                    placeholder="First name"
+                    required
+                    aria-label="first name"
+                  />
+                  <input
+                    id="lastName"
+                    placeholder="Last name"
+                    required
+                    aria-label="last name"
+                  />
+                  <select
+                    id="empDept"
+                    multiple
+                    size="4"
+                    aria-label="departments"
+                  ></select>
+                  <input type="hidden" id="empId" />
+                  <button type="submit" id="empSubmit">Add Employee</button>
+                  <button type="button" id="empCancel" style="display: none">
+                    Cancel
+                  </button>
+                </form>
+              </section>
+            </div>
+            <div id="message" class="message" aria-live="polite"></div>
+          </main>
+
+          <script src="/app.js"></script>
+        </body>
+      </html>
+    </main>
+  </body>
+</html>
