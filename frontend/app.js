@@ -6,10 +6,16 @@ async function fetchJSON(url, opts) {
   return res.json();
 }
 
-function showMessage(msg){
+function showMessage(msg, type = 'success'){
   const el = document.getElementById('message');
+  if (!el) return;
   el.textContent = msg;
-  setTimeout(()=>{ el.textContent = ''; }, 3500);
+  el.classList.remove('success','error');
+  if (type === 'error') el.classList.add('error');
+  else el.classList.add('success');
+  // clear after a bit
+  clearTimeout(showMessage._t);
+  showMessage._t = setTimeout(()=>{ el.textContent = ''; el.classList.remove('success','error'); }, 3500);
 }
 
 async function loadDepartments(){
@@ -33,6 +39,12 @@ async function loadDepartments(){
     const opt = document.createElement('option');
     opt.value = d._id; opt.textContent = d.name; sel.appendChild(opt);
   })
+  if (!depts.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'No departments yet';
+    list.appendChild(li);
+  }
 }
 
 async function loadEmployees(){
@@ -59,6 +71,15 @@ async function loadEmployees(){
     tr.appendChild(name); tr.appendChild(dept); tr.appendChild(actions);
     tbody.appendChild(tr);
   })
+  if (!emps.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 3;
+    td.className = 'empty';
+    td.textContent = 'No employees yet';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
 }
 
 async function refresh(){
@@ -152,4 +173,4 @@ document.getElementById('empForm').addEventListener('submit', async (ev)=>{
   await refresh();
 });
 
-refresh().catch(err=>{ console.error(err); document.getElementById('message').textContent = `Error: ${err.message}`;} );
+refresh().catch(err=>{ console.error(err); showMessage(`Error: ${err.message}`, 'error'); } );

@@ -89,6 +89,13 @@ button.secondary {
   color: var(--muted);
   border: 1px solid rgba(255, 255, 255, 0.03);
 }
+button:hover:not([disabled]){
+  transform: translateY(-1px);
+}
+button.secondary:hover{
+  color: #fff;
+  border-color: rgba(255,255,255,0.06);
+}
 button[disabled] {
   opacity: 0.6;
   cursor: not-allowed;
@@ -112,6 +119,10 @@ td {
   border-radius: 999px;
   margin-right: 6px;
   font-size: 13px;
+}
+.empty {
+  color: var(--muted);
+  font-style: italic;
 }
 .actions button {
   margin-right: 8px;

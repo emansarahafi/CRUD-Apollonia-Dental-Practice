@@ -26,6 +26,13 @@ app.use('/api/employees', employeesRouter);
 
 app.get('/', (req, res) => res.send({ status: 'ok', message: 'Apollonia Employee Management API' }));
 
+// Health check - useful for readiness/liveness probes
+app.get('/api/health', (req, res) => {
+  const state = mongoose.connection.readyState; // 0 disconnected, 1 connected
+  const healthy = state === 1;
+  res.json({ healthy, mongoState: state });
+});
+
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
 module.exports = app;

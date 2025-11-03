@@ -8,8 +8,23 @@ Quick start (Docker):
 2. From the repository root run:
 
 ```bash
-docker-compose up --build
+docker-compose up -d --build
 ```
+
+Important endpoints
+
+- GET /api/health — health check (reports Mongo connection)
+- GET /api/departments — list departments
+- POST /api/departments — create department ({ name })
+- GET /api/departments/:id — get one
+- PUT /api/departments/:id — update ({ name })
+- DELETE /api/departments/:id — delete
+
+- GET /api/employees — list employees
+- POST /api/employees — create employee ({ firstName, lastName, department })
+- GET /api/employees/:id — get one
+- PUT /api/employees/:id — update ({ firstName, lastName, department })
+- DELETE /api/employees/:id — delete
 
 This will start MongoDB, build and start the backend on port 4000 and serve the frontend on port 3000. A one-time seed service will populate the database with the initial departments and employees.
 
